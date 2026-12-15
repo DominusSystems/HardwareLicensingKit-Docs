@@ -35,3 +35,5 @@
 ---
 
 ## Support
+
+For technical support, bug reports, or integration questions, please contact **Dominus Systems**.
