@@ -14,35 +14,6 @@
 
 ---
 
-## Quick Start (Blueprint)
-
-### 1. Enable the Plugin
-1. Copy the `HardwareLicensingKit` folder into your project's `Plugins/` directory (or install from Fab).
-2. Open your project in Unreal Engine 5, go to **Edit -> Plugins**, search for **Hardware Licensing Kit**, enable it, and restart the editor.
-
-### 2. Set a Runtime Signing Secret
-Call **`Set Runtime Signing Secret`** early in your application lifecycle (e.g., on `Event BeginPlay` or in your `GameInstance`) and pass your private signing key.
-
-### 3. Generate a License File
-1. Call **`Get Device Fingerprint`** to retrieve the current machine's hardware ID.
-2. Call **`Generate License File with Runtime Secret`** (or **`Generate License File`**).
-3. Connect **`Make HLKLicenseClaims`** to the `Claims` pin and fill in:
-   * **Product**: Your application or game identifier (e.g., `MyGame`).
-   * **Device Fingerprint**: Connect the output from `Get Device Fingerprint`.
-   * **Expires Utc**: Optional ISO-8601 UTC timestamp (e.g., `2027-12-31T23:59:59Z`).
-4. Set **`Output File Path`** (e.g., `FPaths::ProjectSavedDir() + "license.lic"`).
-
-### 4. Validate a License File
-1. Call **`Validate License File with Runtime Secret`** (or **`Validate License File`**).
-2. Provide the **`License File Path`** and optional **`Expected Product`**.
-3. Enable **`bValidate Current Device`** to enforce hardware locking.
-4. Break the returned **`FHLKValidationResult`** struct to check:
-   * **`Valid`** (`bool`): `true` if the signature, product, expiration, and device fingerprint are valid.
-   * **`Code`**: Status/error enum code.
-   * **`Message`**: Human-readable validation status message.
-
----
-
 ## Blueprint API Reference
 
 | Node Name | Category | Description |
@@ -64,5 +35,3 @@ Call **`Set Runtime Signing Secret`** early in your application lifecycle (e.g.,
 ---
 
 ## Support
-
-For technical support, bug reports, or integration questions, please contact **Dominus Systems**.
